@@ -127,6 +127,11 @@ def compress_video(
             f"Warning: skipping '{compressed_video_name}' as it has previously been compressed and imported to the Photos library"
         )
         return None
+    if original_video and "skip_compression" in original_video.keywords:
+        print(
+            f"Warning: skipping '{compressed_video_name}' as it has been manually tagged with the keyword 'skip_compression' in the Photos library"
+        )
+        return None
     compressed_video_path = os.path.join(
         export_dir, os.path.splitext(str(compressed_video_name))[0]
     )
