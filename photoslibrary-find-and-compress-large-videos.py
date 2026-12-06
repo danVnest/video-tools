@@ -1,4 +1,4 @@
-#!/usr/bin/env -S uv run --script
+#!/usr/bin/env -S uv run --script --upgrade
 #
 # /// script
 # dependencies = ["opencv-python", "osxphotos"]
@@ -244,6 +244,7 @@ def compress_video(
 
 def main():
     args = check_arguments(parse_arguments())
+    print(f"OSXPhotos version: {osxphotos.__version__}")
     photos_library = osxphotos.PhotosDB(verbose=verbose_print(), rich=True)
 
     # Get list of videos from input directory if specified else query photos library
